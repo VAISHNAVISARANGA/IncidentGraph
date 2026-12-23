@@ -1,0 +1,2 @@
+{"checkout": {"log_group": "/app/checkout", "metrics": [
+  {"name": "db_pool_pct", "namespace": "Checkout", "metric_name": "DbPoolUtilization", "dimensions": []}]}}

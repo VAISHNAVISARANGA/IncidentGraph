@@ -1,0 +1,483 @@
+[
+ {
+  "label": "db_pool_exhaustion",
+  "duplicate": false,
+  "incident": {
+   "id": "heldout-0a",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "heldout-0a-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "heldout-0a-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "DB pool timeout in /pay"
+    },
+    {
+     "id": "heldout-0a-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "db_pool_pct",
+     "value": 99
+    }
+   ]
+  }
+ },
+ {
+  "label": "inconclusive",
+  "duplicate": false,
+  "incident": {
+   "id": "heldout-0b",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "heldout-0b-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "heldout-0b-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "DB pool timeout in /pay"
+    },
+    {
+     "id": "heldout-0b-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "db_pool_pct",
+     "value": 30
+    }
+   ]
+  }
+ },
+ {
+  "label": "memory_pressure",
+  "duplicate": false,
+  "incident": {
+   "id": "heldout-1a",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "heldout-1a-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "heldout-1a-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "java.lang.OutOfMemoryError"
+    },
+    {
+     "id": "heldout-1a-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "memory_pct",
+     "value": 96
+    }
+   ]
+  }
+ },
+ {
+  "label": "inconclusive",
+  "duplicate": false,
+  "incident": {
+   "id": "heldout-1b",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "heldout-1b-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "heldout-1b-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "java.lang.OutOfMemoryError"
+    }
+   ]
+  }
+ },
+ {
+  "label": "queue_backlog",
+  "duplicate": false,
+  "incident": {
+   "id": "heldout-2a",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "heldout-2a-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "heldout-2a-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "high consumer lag on orders"
+    },
+    {
+     "id": "heldout-2a-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "queue_depth",
+     "value": 5000
+    }
+   ]
+  }
+ },
+ {
+  "label": "queue_backlog",
+  "duplicate": false,
+  "incident": {
+   "id": "heldout-2b",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "heldout-2b-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "heldout-2b-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "messages piling up unprocessed"
+    },
+    {
+     "id": "heldout-2b-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "queue_depth",
+     "value": 5000
+    }
+   ]
+  }
+ },
+ {
+  "label": "downstream_latency",
+  "duplicate": false,
+  "incident": {
+   "id": "heldout-3a",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "heldout-3a-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "heldout-3a-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "upstream timeout calling inventory"
+    },
+    {
+     "id": "heldout-3a-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "downstream_p95_ms",
+     "value": 4000
+    }
+   ]
+  }
+ },
+ {
+  "label": "inconclusive",
+  "duplicate": false,
+  "incident": {
+   "id": "heldout-3b",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "heldout-3b-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "heldout-3b-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "upstream timeout calling inventory"
+    },
+    {
+     "id": "heldout-3b-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "downstream_p95_ms",
+     "value": 120
+    }
+   ]
+  }
+ },
+ {
+  "label": "deployment_regression",
+  "duplicate": false,
+  "incident": {
+   "id": "heldout-4a",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "heldout-4a-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "heldout-4a-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "NullPointer after deploy v7"
+    },
+    {
+     "id": "heldout-4a-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "error_rate_since_deploy_pct",
+     "value": 12
+    }
+   ]
+  }
+ },
+ {
+  "label": "inconclusive",
+  "duplicate": false,
+  "incident": {
+   "id": "heldout-4b",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "heldout-4b-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "heldout-4b-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "NullPointer after deploy v7"
+    }
+   ]
+  }
+ },
+ {
+  "label": "traffic_spike",
+  "duplicate": false,
+  "incident": {
+   "id": "heldout-5a",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "heldout-5a-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "heldout-5a-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "global rate limit exceeded"
+    },
+    {
+     "id": "heldout-5a-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "request_rate_x",
+     "value": 6
+    }
+   ]
+  }
+ },
+ {
+  "label": "traffic_spike",
+  "duplicate": false,
+  "incident": {
+   "id": "heldout-5b",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "heldout-5b-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "heldout-5b-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "sudden surge of requests"
+    },
+    {
+     "id": "heldout-5b-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "request_rate_x",
+     "value": 6
+    }
+   ]
+  }
+ },
+ {
+  "label": "inconclusive",
+  "duplicate": false,
+  "incident": {
+   "id": "heldout-none",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "heldout-none-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    }
+   ]
+  }
+ },
+ {
+  "label": "inconclusive",
+  "duplicate": false,
+  "incident": {
+   "id": "heldout-two",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "heldout-two-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "heldout-two-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "DB pool timeout in /pay"
+    },
+    {
+     "id": "heldout-two-E3",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "java.lang.OutOfMemoryError"
+    },
+    {
+     "id": "heldout-two-E4",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "db_pool_pct",
+     "value": 99
+    },
+    {
+     "id": "heldout-two-E5",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "memory_pct",
+     "value": 96
+    }
+   ]
+  }
+ },
+ {
+  "label": "duplicate",
+  "duplicate": true,
+  "incident": {
+   "id": "heldout-dup",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "heldout-dup-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "heldout-dup-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "DB pool timeout in /pay"
+    },
+    {
+     "id": "heldout-dup-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "db_pool_pct",
+     "value": 99
+    }
+   ]
+  }
+ }
+]

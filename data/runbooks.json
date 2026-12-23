@@ -1,0 +1,196 @@
+[
+ {
+  "id": "RB-DB",
+  "version": 1,
+  "service": "*",
+  "environment": "*",
+  "cause": "db_pool_exhaustion",
+  "keywords": [
+   "pool",
+   "connection",
+   "timeout"
+  ],
+  "signals": [
+   {
+    "kind": "log",
+    "contains": "pool timeout"
+   },
+   {
+    "kind": "metric",
+    "name": "db_pool_pct",
+    "min": 95
+   }
+  ],
+  "contradicts": [
+   {
+    "kind": "metric",
+    "name": "db_pool_pct",
+    "max": 60
+   }
+  ],
+  "remediation": "Restart one instance to release leaked connections",
+  "risk": "high"
+ },
+ {
+  "id": "RB-MEM",
+  "version": 1,
+  "service": "*",
+  "environment": "*",
+  "cause": "memory_pressure",
+  "keywords": [
+   "memory",
+   "oom",
+   "heap"
+  ],
+  "signals": [
+   {
+    "kind": "log",
+    "contains": "outofmemory"
+   },
+   {
+    "kind": "metric",
+    "name": "memory_pct",
+    "min": 90
+   }
+  ],
+  "contradicts": [
+   {
+    "kind": "metric",
+    "name": "memory_pct",
+    "max": 60
+   }
+  ],
+  "remediation": "Rolling restart and capture a heap profile",
+  "risk": "high"
+ },
+ {
+  "id": "RB-QUEUE",
+  "version": 1,
+  "service": "*",
+  "environment": "*",
+  "cause": "queue_backlog",
+  "keywords": [
+   "queue",
+   "backlog",
+   "consumer"
+  ],
+  "signals": [
+   {
+    "kind": "log",
+    "contains": "consumer lag"
+   },
+   {
+    "kind": "metric",
+    "name": "queue_depth",
+    "min": 1000
+   }
+  ],
+  "contradicts": [
+   {
+    "kind": "metric",
+    "name": "queue_depth",
+    "max": 100
+   }
+  ],
+  "remediation": "Inspect failing consumers before scaling them",
+  "risk": "low"
+ },
+ {
+  "id": "RB-LAT",
+  "version": 1,
+  "service": "*",
+  "environment": "*",
+  "cause": "downstream_latency",
+  "keywords": [
+   "upstream",
+   "downstream",
+   "latency",
+   "timeout"
+  ],
+  "signals": [
+   {
+    "kind": "log",
+    "contains": "upstream timeout"
+   },
+   {
+    "kind": "metric",
+    "name": "downstream_p95_ms",
+    "min": 2000
+   }
+  ],
+  "contradicts": [
+   {
+    "kind": "metric",
+    "name": "downstream_p95_ms",
+    "max": 300
+   }
+  ],
+  "remediation": "Enable the circuit breaker for the slow dependency",
+  "risk": "high"
+ },
+ {
+  "id": "RB-DEPLOY",
+  "version": 1,
+  "service": "*",
+  "environment": "*",
+  "cause": "deployment_regression",
+  "keywords": [
+   "deploy",
+   "release",
+   "exceptions"
+  ],
+  "signals": [
+   {
+    "kind": "log",
+    "contains": "after deploy"
+   },
+   {
+    "kind": "metric",
+    "name": "error_rate_since_deploy_pct",
+    "min": 5
+   }
+  ],
+  "contradicts": [
+   {
+    "kind": "metric",
+    "name": "error_rate_since_deploy_pct",
+    "max": 1
+   }
+  ],
+  "remediation": "Roll back the latest deployment",
+  "risk": "high"
+ },
+ {
+  "id": "RB-TRAFFIC",
+  "version": 1,
+  "service": "*",
+  "environment": "*",
+  "cause": "traffic_spike",
+  "keywords": [
+   "traffic",
+   "rate",
+   "limit",
+   "requests"
+  ],
+  "signals": [
+   {
+    "kind": "log",
+    "contains": "rate limit"
+   },
+   {
+    "kind": "metric",
+    "name": "request_rate_x",
+    "min": 3
+   }
+  ],
+  "contradicts": [
+   {
+    "kind": "metric",
+    "name": "request_rate_x",
+    "max": 1.2
+   }
+  ],
+  "remediation": "Scale out application instances",
+  "risk": "low"
+ }
+]

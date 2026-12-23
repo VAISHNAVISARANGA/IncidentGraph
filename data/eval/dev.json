@@ -1,0 +1,483 @@
+[
+ {
+  "label": "db_pool_exhaustion",
+  "duplicate": false,
+  "incident": {
+   "id": "dev-0a",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "dev-0a-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "dev-0a-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "pool timeout acquiring connection"
+    },
+    {
+     "id": "dev-0a-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "db_pool_pct",
+     "value": 99
+    }
+   ]
+  }
+ },
+ {
+  "label": "db_pool_exhaustion",
+  "duplicate": false,
+  "incident": {
+   "id": "dev-0b",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "dev-0b-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "dev-0b-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "no free database connections"
+    },
+    {
+     "id": "dev-0b-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "db_pool_pct",
+     "value": 99
+    }
+   ]
+  }
+ },
+ {
+  "label": "memory_pressure",
+  "duplicate": false,
+  "incident": {
+   "id": "dev-1a",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "dev-1a-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "dev-1a-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "OutOfMemory in worker"
+    },
+    {
+     "id": "dev-1a-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "memory_pct",
+     "value": 96
+    }
+   ]
+  }
+ },
+ {
+  "label": "inconclusive",
+  "duplicate": false,
+  "incident": {
+   "id": "dev-1b",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "dev-1b-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "dev-1b-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "OutOfMemory in worker"
+    },
+    {
+     "id": "dev-1b-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "memory_pct",
+     "value": 40
+    }
+   ]
+  }
+ },
+ {
+  "label": "queue_backlog",
+  "duplicate": false,
+  "incident": {
+   "id": "dev-2a",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "dev-2a-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "dev-2a-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "consumer lag rising"
+    },
+    {
+     "id": "dev-2a-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "queue_depth",
+     "value": 5000
+    }
+   ]
+  }
+ },
+ {
+  "label": "inconclusive",
+  "duplicate": false,
+  "incident": {
+   "id": "dev-2b",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "dev-2b-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "dev-2b-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "consumer lag rising"
+    }
+   ]
+  }
+ },
+ {
+  "label": "downstream_latency",
+  "duplicate": false,
+  "incident": {
+   "id": "dev-3a",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "dev-3a-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "dev-3a-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "upstream timeout from payments"
+    },
+    {
+     "id": "dev-3a-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "downstream_p95_ms",
+     "value": 4000
+    }
+   ]
+  }
+ },
+ {
+  "label": "downstream_latency",
+  "duplicate": false,
+  "incident": {
+   "id": "dev-3b",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "dev-3b-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "dev-3b-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "payments dependency responding slowly"
+    },
+    {
+     "id": "dev-3b-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "downstream_p95_ms",
+     "value": 4000
+    }
+   ]
+  }
+ },
+ {
+  "label": "deployment_regression",
+  "duplicate": false,
+  "incident": {
+   "id": "dev-4a",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "dev-4a-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "dev-4a-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "exceptions began after deploy 42"
+    },
+    {
+     "id": "dev-4a-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "error_rate_since_deploy_pct",
+     "value": 12
+    }
+   ]
+  }
+ },
+ {
+  "label": "inconclusive",
+  "duplicate": false,
+  "incident": {
+   "id": "dev-4b",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "dev-4b-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "dev-4b-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "exceptions began after deploy 42"
+    },
+    {
+     "id": "dev-4b-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "error_rate_since_deploy_pct",
+     "value": 0.2
+    }
+   ]
+  }
+ },
+ {
+  "label": "traffic_spike",
+  "duplicate": false,
+  "incident": {
+   "id": "dev-5a",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "dev-5a-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "dev-5a-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "rate limit hit for clients"
+    },
+    {
+     "id": "dev-5a-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "request_rate_x",
+     "value": 6
+    }
+   ]
+  }
+ },
+ {
+  "label": "inconclusive",
+  "duplicate": false,
+  "incident": {
+   "id": "dev-5b",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "dev-5b-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "dev-5b-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "rate limit hit for clients"
+    }
+   ]
+  }
+ },
+ {
+  "label": "inconclusive",
+  "duplicate": false,
+  "incident": {
+   "id": "dev-none",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "dev-none-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    }
+   ]
+  }
+ },
+ {
+  "label": "inconclusive",
+  "duplicate": false,
+  "incident": {
+   "id": "dev-two",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "dev-two-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "dev-two-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "pool timeout acquiring connection"
+    },
+    {
+     "id": "dev-two-E3",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "OutOfMemory in worker"
+    },
+    {
+     "id": "dev-two-E4",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "db_pool_pct",
+     "value": 99
+    },
+    {
+     "id": "dev-two-E5",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "memory_pct",
+     "value": 96
+    }
+   ]
+  }
+ },
+ {
+  "label": "duplicate",
+  "duplicate": true,
+  "incident": {
+   "id": "dev-dup",
+   "service": "checkout",
+   "environment": "prod",
+   "severity": "high",
+   "started_at": "2026-01-10T10:00:00Z",
+   "evidence": [
+    {
+     "id": "dev-dup-E1",
+     "source": "synthetic",
+     "kind": "alert",
+     "name": "5xx_rate"
+    },
+    {
+     "id": "dev-dup-E2",
+     "source": "synthetic",
+     "kind": "log",
+     "name": "app",
+     "message": "pool timeout acquiring connection"
+    },
+    {
+     "id": "dev-dup-E3",
+     "source": "synthetic",
+     "kind": "metric",
+     "name": "db_pool_pct",
+     "value": 99
+    }
+   ]
+  }
+ }
+]

@@ -1,0 +1,104 @@
+{
+ "pool": {
+  "id": "INC1",
+  "service": "checkout",
+  "environment": "prod",
+  "started_at": "2026-01-10T10:00:00Z",
+  "severity": "high",
+  "evidence": [
+   {
+    "id": "INC1-E1",
+    "source": "mock",
+    "kind": "alert",
+    "name": "5xx_rate"
+   },
+   {
+    "id": "INC1-E2",
+    "source": "mock",
+    "kind": "log",
+    "name": "app",
+    "message": "Connection pool timeout after 30s"
+   },
+   {
+    "id": "INC1-E3",
+    "source": "mock",
+    "kind": "metric",
+    "name": "db_pool_pct",
+    "value": 99
+   }
+  ]
+ },
+ "contradictory": {
+  "id": "INC2",
+  "service": "checkout",
+  "environment": "prod",
+  "started_at": "2026-01-10T10:00:00Z",
+  "severity": "high",
+  "evidence": [
+   {
+    "id": "INC2-E1",
+    "source": "mock",
+    "kind": "alert",
+    "name": "5xx_rate"
+   },
+   {
+    "id": "INC2-E2",
+    "source": "mock",
+    "kind": "log",
+    "name": "app",
+    "message": "Connection pool timeout after 30s"
+   },
+   {
+    "id": "INC2-E3",
+    "source": "mock",
+    "kind": "metric",
+    "name": "db_pool_pct",
+    "value": 30
+   }
+  ]
+ },
+ "insufficient": {
+  "id": "INC3",
+  "service": "checkout",
+  "environment": "prod",
+  "started_at": "2026-01-10T10:00:00Z",
+  "severity": "high",
+  "evidence": [
+   {
+    "id": "INC3-E1",
+    "source": "mock",
+    "kind": "alert",
+    "name": "5xx_rate"
+   }
+  ]
+ },
+ "queue": {
+  "id": "INC4",
+  "service": "checkout",
+  "environment": "prod",
+  "started_at": "2026-01-10T10:00:00Z",
+  "severity": "high",
+  "evidence": [
+   {
+    "id": "INC4-E1",
+    "source": "mock",
+    "kind": "alert",
+    "name": "5xx_rate"
+   },
+   {
+    "id": "INC4-E2",
+    "source": "mock",
+    "kind": "log",
+    "name": "app",
+    "message": "Consumer lag rising"
+   },
+   {
+    "id": "INC4-E3",
+    "source": "mock",
+    "kind": "metric",
+    "name": "queue_depth",
+    "value": 5000
+   }
+  ]
+ }
+}

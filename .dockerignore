@@ -1,0 +1,6 @@
+.venv
+frontend
+results
+.env
+.git
+**/__pycache__
